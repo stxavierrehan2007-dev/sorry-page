@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey You 💗</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe6eb, #fff5f7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 22px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+h1 {
+  color: #e63946;
+  font-size: 22px;
+}
+
+p {
+  font-size: 14.5px;
+  color: #444;
+  line-height: 1.6;
+}
+
+.buttons {
+  margin-top: 22px;
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background: #e63946;
+  color: white;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#no {
+  background: #ddd;
+  left: 10%;
+}
+
+.final {
+  display: none;
+}
+
+.cheeky {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #e63946;
+  font-weight: 500;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <img src="her.jpg" alt="You 💗">
+
+  <h1>Hey… wait Baby 🥺</h1>
+
+  <p>
+    Baby that was just missunderstanding.<br>
+    i didn't meant that girl, I wasn’t talking about <i>her</i>.
+  </p>
+
+  <p>
+    I meant <b>you</b>.<br>
+    Standing by your side.<br>
+    Hand on <i>your</i> waist.<br>
+    Always you 😌
+  </p>
+
+  <p>
+    My words were chutiya se, I’ll admit.<br>
+    But my intention was very clear 💗
+  </p>
+
+  <div class="buttons">
+    <button id="yes" onclick="forgive()">Okay… I forgive you 💗</button>
+    <button id="no" onmouseover="runAway()">No 😤</button>
+  </div>
+
+  <p style="margin-top:10px;font-size:12px;color:#888;">
+    (The “No” button is a little scared of you 👀)
+  </p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card final" id="page2">
+  <h1>🥹💗</h1>
+
+  <p>
+    Thank you for understanding.<br>
+    I promise to choose my words better…<br>
+    because I choose <b>you</b>.
+  </p>
+
+  <div class="cheeky">
+    So… does forgiveness include me standing a little closer now? 😌😉
+  </div>
+</div>
+
+<script>
+function runAway() {
+  const noBtn = document.getElementById("no");
+  const area = document.querySelector(".buttons");
+
+  const x = Math.random() * (area.clientWidth - noBtn.clientWidth);
+  const y = Math.random() * (area.clientHeight - noBtn.clientHeight);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function forgive() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+}
+</script>
+
+</body>
+</html>
